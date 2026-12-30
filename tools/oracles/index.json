@@ -1,0 +1,1568 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "id-import-parcel",
+  "cases": [
+    {
+      "id": "per2-bc-2023-barang-a",
+      "kind": "official-example",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "pib",
+        "category": "general",
+        "fobUsd": "224.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "15464",
+        "mfnBmRatePct": "5.00",
+        "pibPphCategory": "api_general_2_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 3,
+        "cifIdr": 3463936,
+        "rawBmSen": 17319680,
+        "payableBmIdr": 174000,
+        "nilaiImporSen": 363713280,
+        "ppnIdr": 400084,
+        "dppPphIdr": 3637000,
+        "pphIdr": 90925,
+        "totalTaxesIdr": 665009,
+        "totalLandedCostIdr": 4128945
+      },
+      "derivation": [
+        "Official PER-2/BC/2023 Lampiran II Barang A: PIB CIF Rp 3,463,936 ($224 × Rp 15,464), BM 5% unrounded Rp 173,196.80 (payable Rp 174,000), Nilai Impor Rp 3,637,132.80, PPN 11% Rp 400,084, PPh DPP Rp 3,637,000, PPh 2.5% Rp 90,925"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025"
+      ]
+    },
+    {
+      "id": "case-01-de-minimis-2-50",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2.50",
+        "freightUsd": "1.50",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 1,
+        "cifIdr": 64000,
+        "payableBmIdr": 0,
+        "ppnIdr": 7040,
+        "pphIdr": 0,
+        "totalTaxesIdr": 7040,
+        "totalLandedCostIdr": 71040
+      },
+      "derivation": [
+        "LAW-SPEC Case 1: De Minimis FOB $2.50 <= $3.00, Freight $1.50, Kurs 16000 -> BM 0%, PPN 11% eff. Rp 7,040, PPh 0%"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-02-de-minimis-exact-3-00-cosmetics",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "cosmetics",
+        "fobUsd": "3.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 1,
+        "cifIdr": 48000,
+        "bmRateBps": 0,
+        "payableBmIdr": 0,
+        "ppnIdr": 5280,
+        "pphRateBps": 0,
+        "pphIdr": 0,
+        "totalTaxesIdr": 5280,
+        "totalLandedCostIdr": 53280
+      },
+      "derivation": [
+        "LAW-SPEC Case 2: Exact FOB $3.00 boundary on Cosmetics -> still De Minimis (BM 0%, PPh 0%, PPN 11% Rp 5,280)"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-03-cn-3-01-unrounded-bm",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "3.01",
+        "freightUsd": "1.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 64160,
+        "rawBmSen": 481200,
+        "payableBmIdr": 5000,
+        "nilaiImporSen": 6897200,
+        "ppnIdr": 7586,
+        "pphIdr": 0,
+        "totalTaxesIdr": 12586,
+        "totalLandedCostIdr": 76746
+      },
+      "derivation": [
+        "LAW-SPEC Case 3: FOB $3.01 crosses into CN 7.5%; rawBM Rp 4,812 -> payableBM Rp 5,000; Nilai Impor uses unrounded Rp 68,972 -> PPN Rp 7,586"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-04-cn-general-100",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "100.00",
+        "freightUsd": "20.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "5.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 2000000,
+        "payableBmIdr": 150000,
+        "ppnIdr": 236500,
+        "pphIdr": 0,
+        "totalTaxesIdr": 386500,
+        "totalLandedCostIdr": 2386500
+      },
+      "derivation": [
+        "LAW-SPEC Case 4: Standard CN general parcel $100 FOB + $20 freight + $5 ins, Kurs 16000 -> BM Rp 150,000, PPN Rp 236,500"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-05-cn-cosmetics-15pct-kurs-16250",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "cosmetics",
+        "fobUsd": "80.00",
+        "freightUsd": "15.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16250",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "0",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 1543750,
+        "rawBmSen": 23156250,
+        "payableBmIdr": 232000,
+        "nilaiImporSen": 177531250,
+        "ppnIdr": 195284,
+        "dppPphIdr": 1775000,
+        "pphIdr": 88750,
+        "totalTaxesIdr": 516034,
+        "totalLandedCostIdr": 2059784
+      },
+      "derivation": [
+        "LAW-SPEC Case 5: PMK 4/2025 Cosmetics 15% BM + 5% PPh, Kurs 16250, unrounded rawBM Rp 231,562.50 -> payable Rp 232,000, PPN Rp 195,284, PPh Rp 88,750"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-06-cn-footwear-25pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "footwear",
+        "fobUsd": "200.00",
+        "freightUsd": "30.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "2.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 3712000,
+        "bmRateBps": 2500,
+        "payableBmIdr": 928000,
+        "ppnIdr": 510400,
+        "pphRateBps": 500,
+        "pphIdr": 232000,
+        "totalTaxesIdr": 1670400,
+        "totalLandedCostIdr": 5382400
+      },
+      "derivation": [
+        "LAW-SPEC Case 6: PMK 4/2025 Footwear 25% BM + 5% PPh, CIF $232 × 16000 = Rp 3,712,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-07-cn-books-exempt",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "books_exempt",
+        "fobUsd": "60.00",
+        "freightUsd": "10.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "exempt_0",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 1120000,
+        "payableBmIdr": 0,
+        "ppnEffectiveRatePct": 0,
+        "ppnIdr": 0,
+        "pphIdr": 0,
+        "totalTaxesIdr": 0,
+        "totalLandedCostIdr": 1120000
+      },
+      "derivation": [
+        "LAW-SPEC Case 7: PMK 4/2025 + PMK 5/2020 Exempt Books -> 0% BM, 0% PPN, 0% PPh"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 5/PMK.010/2020"
+      ]
+    },
+    {
+      "id": "case-08-cn-upper-1500-watch-11pct-ppn",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "watches",
+        "fobUsd": "1500.00",
+        "freightUsd": "100.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "10.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 25760000,
+        "payableBmIdr": 3864000,
+        "ppnEffectiveRatePct": 11,
+        "ppnIdr": 3258640,
+        "pphIdr": 1481200,
+        "totalTaxesIdr": 8603840,
+        "totalLandedCostIdr": 34363840
+      },
+      "derivation": [
+        "LAW-SPEC Case 8: Exact $1,500.00 CN upper boundary, Watch HS 9101 (NOT PPnBM per PMK 15/2023) -> 15% BM, 11% eff. PPN, 5% PPh"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-09-pib-2000-non-api-no-npwp",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2000.00",
+        "freightUsd": "150.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "25.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "0",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 3,
+        "cifIdr": 34800000,
+        "payableBmIdr": 3480000,
+        "ppnIdr": 4210800,
+        "pphRateBps": 1500,
+        "pphIdr": 5742000,
+        "totalTaxesIdr": 13432800,
+        "totalLandedCostIdr": 48232800
+      },
+      "derivation": [
+        "LAW-SPEC Case 9: PIB FOB $2,000 > $1,500, MFN 10%, PMK 51/2025 Non-API 7.5% × 2 (No NPWP) = 15%"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025"
+      ]
+    },
+    {
+      "id": "case-10-pib-ppnbm-12pct-deemed-ins",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2500.00",
+        "freightUsd": "200.00",
+        "insuranceMode": "deemed_0_5pct_cfr",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "schedule_a_10",
+        "hasNpwp": "1",
+        "ppnRegime": "luxury_12_ppnbm"
+      },
+      "expected": {
+        "tierCode": 3,
+        "deemedInsuranceIdr": 216000,
+        "cifIdr": 43416000,
+        "cashOutlayBaseIdr": 43200000,
+        "payableBmIdr": 4342000,
+        "ppnEffectiveRatePct": 12,
+        "ppnIdr": 5730912,
+        "dppPphIdr": 47757000,
+        "pphIdr": 4775700,
+        "totalTaxesIdr": 14848612,
+        "totalLandedCostIdr": 58048612
+      },
+      "derivation": [
+        "LAW-SPEC Case 10: Statutory PMK 15/2023 PPnBM 12% PPN + PMK 144/2022 0.5% CFR deemed insurance + PMK 51/2025 Schedule A 10% PPh"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025",
+        "PMK 144/PMK.04/2022 Pasal 9",
+        "PMK 15/PMK.03/2023"
+      ]
+    },
+    {
+      "id": "case-12-de-minimis-0-01-min-fob",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "0.01",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 1,
+        "cifIdr": 160,
+        "payableBmIdr": 0,
+        "ppnIdr": 17,
+        "pphIdr": 0,
+        "totalTaxesIdr": 17,
+        "totalLandedCostIdr": 177
+      },
+      "derivation": [
+        "Minimum FOB $0.01 at Kurs 16000 -> CIF Rp 160, BM Rp 0, PPN floor(160 × 11/100 = 17.6) = Rp 17"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-13-de-minimis-books-exempt",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "books_exempt",
+        "fobUsd": "2.00",
+        "freightUsd": "3.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "exempt_0",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 1,
+        "cifIdr": 80000,
+        "payableBmIdr": 0,
+        "ppnIdr": 0,
+        "pphIdr": 0,
+        "totalTaxesIdr": 0,
+        "totalLandedCostIdr": 80000
+      },
+      "derivation": [
+        "De Minimis $2.00 PMK 5/2020 exempt book -> BM Rp 0, PPN Rp 0, PPh Rp 0"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 5/PMK.010/2020"
+      ]
+    },
+    {
+      "id": "case-14-cn-books-taxable-non-pmk5",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "books_taxable",
+        "fobUsd": "50.00",
+        "freightUsd": "10.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "exempt_0",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 960000,
+        "payableBmIdr": 0,
+        "ppnEffectiveRatePct": 11,
+        "ppnIdr": 105600,
+        "pphIdr": 0,
+        "totalTaxesIdr": 105600,
+        "totalLandedCostIdr": 1065600
+      },
+      "derivation": [
+        "Non-exempt book HS 4901 ($50 FOB + $10 freight, Kurs 16000) -> 0% BM, 0% PPh, 11% eff. PPN Rp 105,600"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 5/PMK.010/2020"
+      ]
+    },
+    {
+      "id": "case-15-cn-iron-steel-15pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "iron_steel",
+        "fobUsd": "100.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 1600000,
+        "bmRateBps": 1500,
+        "payableBmIdr": 240000,
+        "ppnIdr": 202400,
+        "pphRateBps": 500,
+        "pphIdr": 92000,
+        "totalTaxesIdr": 534400,
+        "totalLandedCostIdr": 2134400
+      },
+      "derivation": [
+        "PMK 4/2025 Iron & Steel Ch. 73: $100 FOB, $0 freight/ins, Kurs 16000 -> CIF Rp 1,600,000, BM 15% Rp 240,000, NI Rp 1,840,000, PPN Rp 202,400, PPh 5% Rp 92,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-16-cn-bags-25pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "bags",
+        "fobUsd": "100.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 1600000,
+        "bmRateBps": 2500,
+        "payableBmIdr": 400000,
+        "ppnIdr": 220000,
+        "pphIdr": 100000,
+        "totalTaxesIdr": 720000,
+        "totalLandedCostIdr": 2320000
+      },
+      "derivation": [
+        "PMK 4/2025 Bags HS 4202: $100 FOB, Kurs 16000 -> CIF Rp 1,600,000, BM 25% Rp 400,000, NI Rp 2,000,000, PPN Rp 220,000, PPh 5% Rp 100,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-17-cn-textiles-25pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "textiles",
+        "fobUsd": "40.00",
+        "freightUsd": "10.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 800000,
+        "payableBmIdr": 200000,
+        "ppnIdr": 110000,
+        "pphIdr": 50000,
+        "totalTaxesIdr": 360000,
+        "totalLandedCostIdr": 1160000
+      },
+      "derivation": [
+        "PMK 4/2025 Textiles Ch. 61-63: $40 FOB + $10 freight, Kurs 16000 -> CIF Rp 800,000, BM 25% Rp 200,000, NI Rp 1,000,000, PPN Rp 110,000, PPh 5% Rp 50,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-18-cn-bicycles-25pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "bicycles",
+        "fobUsd": "500.00",
+        "freightUsd": "100.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 9600000,
+        "payableBmIdr": 2400000,
+        "ppnIdr": 1320000,
+        "pphIdr": 600000,
+        "totalTaxesIdr": 4320000,
+        "totalLandedCostIdr": 13920000
+      },
+      "derivation": [
+        "PMK 4/2025 Bicycles HS 8712 & Non-CKD E-Bikes: $500 FOB + $100 freight, Kurs 16000 -> CIF Rp 9,600,000, BM 25% Rp 2,400,000, NI Rp 12,000,000, PPN Rp 1,320,000, PPh 5% Rp 600,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-19-cn-deemed-0-5pct-insurance",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "100.00",
+        "freightUsd": "100.00",
+        "insuranceMode": "deemed_0_5pct_cfr",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "deemedInsuranceIdr": 16000,
+        "cifIdr": 3216000,
+        "cashOutlayBaseIdr": 3200000,
+        "rawBmSen": 24120000,
+        "payableBmIdr": 242000,
+        "ppnIdr": 380292,
+        "pphIdr": 0,
+        "totalTaxesIdr": 622292,
+        "totalLandedCostIdr": 3822292
+      },
+      "derivation": [
+        "PMK 144/2022 Pasal 9 deemed 0.5% CFR on CN General $100 FOB + $100 freight ($200 CFR = Rp 3,200,000; deemed ins Rp 16,000; CIF Rp 3,216,000; rawBM Rp 241,200 -> payable Rp 242,000; NI Rp 3,457,200; PPN Rp 380,292; cash landed Rp 3,200,000 + Rp 622,292 = Rp 3,822,292)"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 144/PMK.04/2022 Pasal 9"
+      ]
+    },
+    {
+      "id": "case-20-pib-1500-01-boundary",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "1500.01",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 3,
+        "cifIdr": 24000160,
+        "rawBmSen": 240001600,
+        "payableBmIdr": 2401000,
+        "nilaiImporSen": 2640017600,
+        "ppnIdr": 2904019,
+        "dppPphIdr": 26400000,
+        "pphIdr": 1980000,
+        "totalTaxesIdr": 7285019,
+        "totalLandedCostIdr": 31285179
+      },
+      "derivation": [
+        "Exact FOB $1,500.01 crosses CN -> Formal PIB; CIF = Rp 24,000,160; MFN 10% rawBM = Rp 2,400,016 -> payable Rp 2,401,000; NI = Rp 26,400,176; PPN 11% = Rp 2,904,019; DPP PPh = Rp 26,400,000; PPh 7.5% = Rp 1,980,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025"
+      ]
+    },
+    {
+      "id": "case-21-pib-pmk51-api-general-2-5",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "5.00",
+        "pibPphCategory": "api_general_2_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 3,
+        "cifIdr": 32000000,
+        "payableBmIdr": 1600000,
+        "ppnIdr": 3696000,
+        "pphRateBps": 250,
+        "pphIdr": 840000,
+        "totalTaxesIdr": 6136000,
+        "totalLandedCostIdr": 38136000
+      },
+      "derivation": [
+        "PMK 51/2025 API general 2.5% with NPWP: $2,000 FOB, Kurs 16000, MFN 5% -> CIF Rp 32,000,000, BM Rp 1,600,000, NI Rp 33,600,000, PPN Rp 3,696,000, PPh 2.5% Rp 840,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025"
+      ]
+    },
+    {
+      "id": "case-22-pib-pmk51-api-general-no-npwp-5pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "5.00",
+        "pibPphCategory": "api_general_2_5",
+        "hasNpwp": "0",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 3,
+        "pphRateBps": 500,
+        "pphIdr": 1680000,
+        "totalTaxesIdr": 6976000,
+        "totalLandedCostIdr": 38976000
+      },
+      "derivation": [
+        "PMK 51/2025 API general 2.5% without NPWP -> doubled to 5% = Rp 1,680,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025"
+      ]
+    },
+    {
+      "id": "case-23-pib-pmk51-specified-7-5",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "specified_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 3,
+        "payableBmIdr": 0,
+        "ppnIdr": 3520000,
+        "pphRateBps": 750,
+        "pphIdr": 2400000,
+        "totalTaxesIdr": 5920000,
+        "totalLandedCostIdr": 37920000
+      },
+      "derivation": [
+        "PMK 51/2025 Other Specified Goods 7.5% with NPWP: $2,000 FOB, MFN 0% -> CIF Rp 32,000,000, BM 0, PPN Rp 3,520,000, PPh 7.5% Rp 2,400,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025"
+      ]
+    },
+    {
+      "id": "case-24-pib-pmk51-schedule-a-10-no-npwp-20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "schedule_a_10",
+        "hasNpwp": "0",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 3,
+        "pphRateBps": 2000,
+        "pphIdr": 6400000,
+        "totalTaxesIdr": 9920000,
+        "totalLandedCostIdr": 41920000
+      },
+      "derivation": [
+        "PMK 51/2025 Schedule A 10% without NPWP -> doubled to 20%: $2,000 FOB, MFN 0% -> PPh Rp 6,400,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025"
+      ]
+    },
+    {
+      "id": "case-25-pib-pmk51-api-agri-0-5",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "api_agri_0_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 3,
+        "pphRateBps": 50,
+        "pphIdr": 160000,
+        "totalTaxesIdr": 3680000,
+        "totalLandedCostIdr": 35680000
+      },
+      "derivation": [
+        "PMK 51/2025 Soybeans/Wheat/Flour API 0.5%: $2,000 FOB, MFN 0%, Kurs 16000 -> PPh 0.5% = Rp 160,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025"
+      ]
+    },
+    {
+      "id": "case-26-pib-pmk51-gold-bar-0-25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "gold_bar_0_25",
+        "hasNpwp": "1",
+        "ppnRegime": "exempt_pp49_2022"
+      },
+      "expected": {
+        "tierCode": 3,
+        "ppnEffectiveRatePct": 0,
+        "ppnIdr": 0,
+        "pphRateBps": 25,
+        "pphIdr": 80000,
+        "totalTaxesIdr": 80000,
+        "totalLandedCostIdr": 32080000
+      },
+      "derivation": [
+        "PP 49/2022 certified >=99.99% gold bars PPN exempt (0%) + PMK 51/2025 0.25% PPh: ,000 FOB, MFN 0%, Kurs 16000 -> CIF Rp 32,000,000, BM 0, PPN 0, PPh 0.25% = Rp 80,000, Total Rp 80,000, Landed Rp 32,080,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PP 49/2022",
+        "PMK 51/2025",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-27-pib-pmk51-gold-bar-no-npwp-0-5",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "gold_bar_0_25",
+        "hasNpwp": "0",
+        "ppnRegime": "exempt_pp49_2022"
+      },
+      "expected": {
+        "tierCode": 3,
+        "ppnEffectiveRatePct": 0,
+        "ppnIdr": 0,
+        "pphRateBps": 50,
+        "pphIdr": 160000,
+        "totalTaxesIdr": 160000,
+        "totalLandedCostIdr": 32160000
+      },
+      "derivation": [
+        "PP 49/2022 certified >=99.99% gold bars PPN exempt (0%) + PMK 51/2025 0.25% without NPWP -> doubled to 0.5% = Rp 160,000, Total Rp 160,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PP 49/2022",
+        "PMK 51/2025",
+        "UU PPh Pasal 22(3)"
+      ]
+    },
+    {
+      "id": "case-28-pib-pmk51-exempt-0",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "exempt_0",
+        "hasNpwp": "0",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 3,
+        "pphRateBps": 0,
+        "dppPphIdr": 0,
+        "pphIdr": 0,
+        "ppnIdr": 3520000,
+        "totalTaxesIdr": 3520000
+      },
+      "derivation": [
+        "PMK 51/2025 Statutorily Exempt / SKB 0% PPh even without NPWP -> PPh Rp 0"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025"
+      ]
+    },
+    {
+      "id": "case-29-voluntary-pib-fta-0pct-under-1500",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "pib",
+        "category": "footwear",
+        "fobUsd": "500.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "api_general_2_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 3,
+        "bmRateBps": 0,
+        "payableBmIdr": 0,
+        "ppnIdr": 880000,
+        "pphIdr": 200000,
+        "totalTaxesIdr": 1080000,
+        "totalLandedCostIdr": 9080000
+      },
+      "derivation": [
+        "Voluntary Formal PIB (declarationMode=pib) with FOB $500 <= $1,500 using 0% FTA preferential BM + 2.5% API PPh -> CIF Rp 8,000,000, BM 0, PPN Rp 880,000, PPh Rp 200,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 51/2025"
+      ]
+    },
+    {
+      "id": "case-30-cn-luxury-ppnbm-12pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "1000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "luxury_12_ppnbm"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 16000000,
+        "payableBmIdr": 1200000,
+        "ppnEffectiveRatePct": 12,
+        "dppPpnIdr": 17200000,
+        "ppnIdr": 2064000,
+        "pphIdr": 0,
+        "totalTaxesIdr": 3264000,
+        "totalLandedCostIdr": 19264000
+      },
+      "derivation": [
+        "CN General $1,000 FOB flagged as statutory PMK 15/2023 PPnBM luxury -> 7.5% BM Rp 1,200,000, NI Rp 17,200,000, full 12% PPN Rp 2,064,000"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023",
+        "PMK 15/PMK.03/2023"
+      ]
+    },
+    {
+      "id": "case-31-non-round-kurs-16789-ceil-bm",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "10.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16789",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 167890,
+        "rawBmSen": 1259175,
+        "payableBmIdr": 13000,
+        "nilaiImporSen": 18048175,
+        "ppnIdr": 19852,
+        "pphIdr": 0,
+        "totalTaxesIdr": 32852,
+        "totalLandedCostIdr": 200742
+      },
+      "derivation": [
+        "Non-round Kurs 16,789: $10 FOB -> CIF Rp 167,890; CN 7.5% rawBM = Rp 12,591.75 -> payable Rp 13,000; NI = Rp 180,481.75; PPN = floor(180,481.75 × 11/100 = 19,852.9925) = Rp 19,852"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-32-window-start-2026-01-01",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-01-01",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "100.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 1600000,
+        "payableBmIdr": 120000,
+        "ppnIdr": 189200,
+        "totalTaxesIdr": 309200
+      },
+      "derivation": [
+        "Active law window start boundary 2026-01-01"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-33-window-end-2026-12-31",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-12-31",
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "100.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "mfnBmRatePct": "10.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "1",
+        "ppnRegime": "standard_11"
+      },
+      "expected": {
+        "tierCode": 2,
+        "cifIdr": 1600000,
+        "payableBmIdr": 120000,
+        "ppnIdr": 189200,
+        "totalTaxesIdr": 309200
+      },
+      "derivation": [
+        "Active law window end boundary 2026-12-31"
+      ],
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 131/2024",
+        "PER-2/BC/2023"
+      ]
+    },
+    {
+      "id": "case-34-pib-books-exempt-full-zero",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "PMK 96/2023 jo. PMK 4/2025",
+        "PMK 5/PMK.010/2020",
+        "PMK 51/2025 Pasal 4"
+      ],
+      "derivation": [
+        "Formal import (FOB ,000 > ,500) of qualifying books_exempt enforces statutory 0% BM, 0% PPN, and 0% PPh even when non-zero MFN/PPh options are set"
+      ],
+      "input": {
+        "declarationMode": "auto",
+        "category": "books_exempt",
+        "fobUsd": "2000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "ppnRegime": "standard_11",
+        "mfnBmRatePct": "15.00",
+        "pibPphCategory": "non_api_7_5",
+        "hasNpwp": "0"
+      },
+      "expected": {
+        "tierCode": 3,
+        "bmRateBps": 0,
+        "payableBmIdr": 0,
+        "ppnEffectiveRatePct": 0,
+        "ppnIdr": 0,
+        "pphRateBps": 0,
+        "pphIdr": 0,
+        "totalTaxesIdr": 0,
+        "totalLandedCostIdr": 32000000
+      }
+    },
+    {
+      "id": "case-35-pib-soybeans-pp49-exempt-ppn",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-barang-kiriman-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "PP 49/2022",
+        "PMK 51/2025",
+        "PER-2/BC/2023"
+      ],
+      "derivation": [
+        "PP 49/2022 qualifying staple soybeans (0% PPN) + PMK 51/2025 API agri 0.5% PPh: ,000 FOB, MFN 0%, Kurs 16000 -> PPN 0, PPh Rp 160,000, Total Rp 160,000, Landed Rp 32,160,000"
+      ],
+      "input": {
+        "declarationMode": "auto",
+        "category": "general",
+        "fobUsd": "2000.00",
+        "freightUsd": "0.00",
+        "insuranceMode": "actual_documented",
+        "insuranceUsd": "0.00",
+        "kursPajakIdr": "16000",
+        "ppnRegime": "exempt_pp49_2022",
+        "mfnBmRatePct": "0.00",
+        "pibPphCategory": "api_agri_0_5",
+        "hasNpwp": "1"
+      },
+      "expected": {
+        "tierCode": 3,
+        "payableBmIdr": 0,
+        "ppnEffectiveRatePct": 0,
+        "ppnIdr": 0,
+        "pphRateBps": 50,
+        "pphIdr": 160000,
+        "totalTaxesIdr": 160000,
+        "totalLandedCostIdr": 32160000
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,500.00",
+        null
+      ],
+      "min": "0",
+      "max": "100000000",
+      "extra": [
+        [
+          "100.00",
+          10000
+        ],
+        [
+          "3.00",
+          300
+        ],
+        [
+          "1500.00",
+          150000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "ID-PARCEL-USD: Strict USD cents parser (2 decimals, ungrouped, unsigned, 0..1,000,000.00)"
+    },
+    "fields": {
+      "fobField": {
+        "field": "fobUsd",
+        "outputId": "payableBmIdr",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "100.00",
+          150000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0.00",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "1,000.00",
+            null
+          ]
+        ],
+        "basis": "Goods value FOB (USD) 0.01..1,000,000.00"
+      },
+      "freightField": {
+        "field": "freightUsd",
+        "outputId": "cifIdr",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "20.00",
+          2000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "International freight (USD) 0.00..500,000.00"
+      },
+      "insuranceField": {
+        "field": "insuranceUsd",
+        "outputId": "cifIdr",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "5.00",
+          2000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.01",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "Documented insurance (USD) 0.00..500,000.00"
+      },
+      "kursField": {
+        "field": "kursPajakIdr",
+        "outputId": "cifIdr",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "16000",
+          2000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "999",
+            null
+          ],
+          [
+            "100001",
+            null
+          ],
+          [
+            "16000.5",
+            null
+          ]
+        ],
+        "basis": "Weekly Kurs Pajak Kemenkeu (integer IDR 1,000..100,000 per USD)"
+      },
+      "mfnBmField": {
+        "field": "mfnBmRatePct",
+        "outputId": "bmRateBps",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "declarationMode": "pib",
+            "mfnBmRatePct": "10.00"
+          },
+          1000
+        ],
+        "cases": [
+          [
+            {
+              "declarationMode": "pib",
+              "mfnBmRatePct": ""
+            },
+            null
+          ],
+          [
+            {
+              "declarationMode": "pib",
+              "mfnBmRatePct": "-1.00"
+            },
+            null
+          ],
+          [
+            {
+              "declarationMode": "pib",
+              "mfnBmRatePct": "200.01"
+            },
+            null
+          ]
+        ],
+        "basis": "Formal PIB MFN/FTA duty rate 0.00%..200.00% (evaluated in declarationMode=pib so 10% -> 1000 bps)"
+      }
+    },
+    "boundaries": {
+      "deMinimisToCnBoundary": {
+        "field": "fobUsd",
+        "outputId": "tierCode",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "2.99",
+          1
+        ],
+        "at": [
+          "3.00",
+          1
+        ],
+        "after": [
+          "3.01",
+          2
+        ],
+        "basis": "PMK 96/2023 Pasal 29(2) USD 3.00 De Minimis FOB cutoff (Tier 1 -> Tier 2)"
+      },
+      "cnToPibBoundary": {
+        "field": "fobUsd",
+        "outputId": "tierCode",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "1499.99",
+          2
+        ],
+        "at": [
+          "1500.00",
+          2
+        ],
+        "after": [
+          "1500.01",
+          3
+        ],
+        "basis": "PMK 96/2023 jo. PMK 4/2025 USD 1,500.00 CN ceiling (Tier 2 -> Tier 3 PIB/PIBK)"
+      }
+    }
+  }
+}

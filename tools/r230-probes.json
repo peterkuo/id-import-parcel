@@ -1,0 +1,221 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "1,500.00",
+      null
+    ],
+    "min": "0",
+    "max": "100000000",
+    "extra": [
+      [
+        "100.00",
+        10000
+      ],
+      [
+        "3.00",
+        300
+      ],
+      [
+        "1500.00",
+        150000
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "12.345",
+        null
+      ]
+    ],
+    "basis": "ID-PARCEL-USD: Strict USD cents parser (2 decimals, ungrouped, unsigned, 0..1,000,000.00)"
+  },
+  "fields": {
+    "fobField": {
+      "field": "fobUsd",
+      "outputId": "payableBmIdr",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "100.00",
+        150000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0.00",
+          null
+        ],
+        [
+          "-5.00",
+          null
+        ],
+        [
+          "1,000.00",
+          null
+        ]
+      ],
+      "basis": "Goods value FOB (USD) 0.01..1,000,000.00"
+    },
+    "freightField": {
+      "field": "freightUsd",
+      "outputId": "cifIdr",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "20.00",
+        2000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "500000.01",
+          null
+        ]
+      ],
+      "basis": "International freight (USD) 0.00..500,000.00"
+    },
+    "insuranceField": {
+      "field": "insuranceUsd",
+      "outputId": "cifIdr",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "5.00",
+        2000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-0.01",
+          null
+        ],
+        [
+          "500000.01",
+          null
+        ]
+      ],
+      "basis": "Documented insurance (USD) 0.00..500,000.00"
+    },
+    "kursField": {
+      "field": "kursPajakIdr",
+      "outputId": "cifIdr",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "16000",
+        2000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "999",
+          null
+        ],
+        [
+          "100001",
+          null
+        ],
+        [
+          "16000.5",
+          null
+        ]
+      ],
+      "basis": "Weekly Kurs Pajak Kemenkeu (integer IDR 1,000..100,000 per USD)"
+    },
+    "mfnBmField": {
+      "field": "mfnBmRatePct",
+      "outputId": "bmRateBps",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        {
+          "declarationMode": "pib",
+          "mfnBmRatePct": "10.00"
+        },
+        1000
+      ],
+      "cases": [
+        [
+          {
+            "declarationMode": "pib",
+            "mfnBmRatePct": ""
+          },
+          null
+        ],
+        [
+          {
+            "declarationMode": "pib",
+            "mfnBmRatePct": "-1.00"
+          },
+          null
+        ],
+        [
+          {
+            "declarationMode": "pib",
+            "mfnBmRatePct": "200.01"
+          },
+          null
+        ]
+      ],
+      "basis": "Formal PIB MFN/FTA duty rate 0.00%..200.00% (evaluated in declarationMode=pib so 10% -> 1000 bps)"
+    }
+  },
+  "boundaries": {
+    "deMinimisToCnBoundary": {
+      "field": "fobUsd",
+      "outputId": "tierCode",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        "2.99",
+        1
+      ],
+      "at": [
+        "3.00",
+        1
+      ],
+      "after": [
+        "3.01",
+        2
+      ],
+      "basis": "PMK 96/2023 Pasal 29(2) USD 3.00 De Minimis FOB cutoff (Tier 1 -> Tier 2)"
+    },
+    "cnToPibBoundary": {
+      "field": "fobUsd",
+      "outputId": "tierCode",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        "1499.99",
+        2
+      ],
+      "at": [
+        "1500.00",
+        2
+      ],
+      "after": [
+        "1500.01",
+        3
+      ],
+      "basis": "PMK 96/2023 jo. PMK 4/2025 USD 1,500.00 CN ceiling (Tier 2 -> Tier 3 PIB/PIBK)"
+    }
+  }
+}

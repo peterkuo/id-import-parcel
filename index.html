@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="id" data-region="ID">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f3ee">
+  <meta name="description" content="Kalkulator Bea Masuk, PPN &amp; PPh Impor Barang Kiriman Indonesia 2026 (PMK 96/2023 jo. PMK 4/2025, PMK 131/2024 PPN 12%×11/12, PMK 51/2025, PER-2/BC/2023) — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bea Masuk &amp; Pajak Barang Kiriman Indonesia (2026)">
+  <meta property="og:description" content="Exact BigInt calculator for Indonesia 2026 cross-border parcel Bea Masuk, PPN (11% eff. / 12% PPnBM), and PPh Pasal 22 Impor under PMK 4/2025 &amp; PMK 51/2025.">
+  <title>Bea Masuk &amp; Pajak Barang Kiriman (ID 2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="ID">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5v-7Z"/><path d="M3 8.5 12 14l9-5.5"/><path d="M12 14v7"/></svg>
+          <strong id="appTitle" data-text="appTitle">Bea Masuk &amp; Pajak Barang Kiriman</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">ID · 2026 PMK 4/2025 + PPN</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Ganti bahasa ke Inggris" data-aria-label="ariaLangToggle" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Urungkan" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Ulangi" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Bagikan tautan aplikasi" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Bantuan dan pengaturan" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Catatan: Tahun acuan 2026 telah mencapai tanggal tinjauan (31 Des 2026). Pastikan tarif PMK terbaru &amp; Kurs Pajak mingguan di beacukai.go.id.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Data tersimpan tidak dapat dibaca atau berasal dari versi baru. Nilai bawaan aktif.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset penyimpanan</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Terjadi kesalahan tak terduga. Reset input atau muat ulang halaman.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="Bagian kalkulator" data-aria-label="ariaMobileTabs">
+      <button id="tabResultBtn" type="button" role="tab" class="tab-btn is-active" data-tab="result" aria-selected="true" tabindex="0" aria-controls="panelResult" data-text="tabResult">Hasil</button>
+      <button id="tabInputBtn" type="button" role="tab" class="tab-btn" data-tab="input" aria-selected="false" tabindex="-1" aria-controls="panelInput" data-text="tabInput">Input</button>
+      <button id="tabDetailBtn" type="button" role="tab" class="tab-btn" data-tab="detail" aria-selected="false" tabindex="-1" aria-controls="panelDetail" data-text="tabDetail">Rincian</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section id="panelResult" class="card hero-card" role="tabpanel" aria-labelledby="tabResultBtn" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Total Pungutan Impor Estimasi (2026)</span>
+          <span id="statusPill" class="status-pill" data-status="info">Consignment Note (CN)</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">Rp 386.500</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">BM flat 7,5% · PPN 11% efektif · PPh &amp; BMT dikecualikan</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCifLabel">Nilai CIF</span>
+            <div class="bar-track"><span id="barCifFill" class="bar-fill"></span></div>
+            <strong id="barCifVal" class="bar-val num" dir="ltr">Rp 2.000.000</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barBmLabel">Bea Masuk</span>
+            <div class="bar-track"><span id="barBmFill" class="bar-fill is-winner"></span></div>
+            <strong id="barBmVal" class="bar-val num accent-text" dir="ltr">Rp 150.000</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barPpnLabel">PPN Impor</span>
+            <div class="bar-track"><span id="barPpnFill" class="bar-fill is-info"></span></div>
+            <strong id="barPpnVal" class="bar-val num" dir="ltr">Rp 236.500</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barPphLabel">PPh Pasal 22</span>
+            <div class="bar-track"><span id="barPphFill" class="bar-fill is-warn"></span></div>
+            <strong id="barPphVal" class="bar-val num" dir="ltr">Rp 0</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiBmLabel">Bea Masuk (Dibulatkan ↑ Rp 1.000)</span>
+            <strong id="bmOut" class="num accent-text" dir="ltr">Rp 150.000</strong>
+            <small id="bmSub" class="cell-sub num" dir="ltr">7,5% · murni Rp 150.000,00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiPpnLabel">PPN Impor (PMK 131/2024)</span>
+            <strong id="ppnOut" class="num" dir="ltr">Rp 236.500</strong>
+            <small id="ppnSub" class="cell-sub num" dir="ltr">11% efektif (12% × 11/12)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiPphLabel">PPh Pasal 22 Impor</span>
+            <strong id="pphOut" class="num" dir="ltr">Rp 0</strong>
+            <small id="pphSub" class="cell-sub num" dir="ltr">0% · dikecualikan</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiLandedLabel">Total Biaya Mendarat (Estimasi)</span>
+            <strong id="landedOut" class="num" dir="ltr">Rp 2.386.500</strong>
+            <small id="landedSub" class="cell-sub num" dir="ltr">CIF $125,00 + pungutan</small>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Salin ringkasan</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Ekspor CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Cetak A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Bagikan</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Sertakan skenario</button>
+        </div>
+      </section>
+
+      <section id="panelDetail" class="card detail-card" role="tabpanel" aria-labelledby="tabDetailBtn" data-panel="detail">
+        <div class="compare-head">
+          <strong data-text="compareTitle">Rincian Nilai Pabean, Nilai Impor &amp; Pembulatan</strong>
+          <span class="trace-tag"><span data-text="traceLabel">Aturan aktif</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+        </div>
+        <table class="detail-table">
+          <tbody>
+            <tr>
+              <td data-text="rowCifLabel">Nilai Pabean (CIF) dalam IDR</td>
+              <td id="rowCifOut" class="num" dir="ltr">Rp 2.000.000</td>
+            </tr>
+            <tr>
+              <td data-text="rowRawBmLabel">Bea Masuk Murni (Unrounded, masuk Nilai Impor)</td>
+              <td id="rowRawBmOut" class="num" dir="ltr">Rp 150.000,00</td>
+            </tr>
+            <tr>
+              <td data-text="rowNilaiImporLabel">Nilai Impor (CIF + BM Murni, PER-2/BC/2023)</td>
+              <td id="rowNilaiImporOut" class="num" dir="ltr">Rp 2.150.000,00</td>
+            </tr>
+            <tr>
+              <td data-text="rowDppPpnLabel">DPP PPN (Nilai Lain 11/12 atau Penuh)</td>
+              <td id="rowDppPpnOut" class="num" dir="ltr">Rp 1.970.833</td>
+            </tr>
+            <tr>
+              <td data-text="rowDppPphLabel">DPP PPh Pasal 22 (Dibulatkan ↓ Rp 1.000)</td>
+              <td id="rowDppPphOut" class="num" dir="ltr">Rp 0</td>
+            </tr>
+            <tr>
+              <td data-text="rowDeemedInsLabel">Asuransi Taksiran 0,5% CFR (PMK 144/2022)</td>
+              <td id="rowDeemedInsOut" class="num" dir="ltr">Rp 0</td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+        <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+      </section>
+
+      <section id="panelInput" class="card input-card" role="tabpanel" aria-labelledby="tabInputBtn" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Nilai Kiriman, Komoditas &amp; Kurs Pajak 2026</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Reset</button>
+        </div>
+        <p id="inputValidationMsg" class="validation-msg" role="alert" hidden></p>
+
+        <div class="preset-row" role="group" aria-label="Contoh skenario cepat" data-aria-label="ariaPresets">
+          <button id="presetCnGeneralBtn" type="button" class="chip-btn is-active" data-text="presetCnGeneral">CN Umum $100</button>
+          <button id="presetCnFashionBtn" type="button" class="chip-btn" data-text="presetCnFashion">Sepatu/Tas 25%</button>
+          <button id="presetDeMinimisBtn" type="button" class="chip-btn" data-text="presetDeMinimis">De Minimis ≤ $3</button>
+          <button id="presetPibFormalBtn" type="button" class="chip-btn" data-text="presetPibFormal">PIB &gt; $1.500</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="categoryLabel">Kategori Komoditas (PMK 4/2025)</span>
+            <select id="categoryIn">
+              <option value="general" data-text="catGeneral">Barang Umum (CN: BM 7,5%, PPh 0%)</option>
+              <option value="books_exempt" data-text="catBooksExempt">Buku Pelajaran / Kitab Suci — PMK 5/2020 (BM 0%, PPN 0%, PPh 0%)</option>
+              <option value="books_taxable" data-text="catBooksTaxable">Buku / Cetakan Lain HS 4901–4904 (BM 0%, PPN 11%, PPh 0%)</option>
+              <option value="cosmetics" data-text="catCosmetics">Kosmetik HS 3303–3307 (CN: BM 15%, PPh 5%)</option>
+              <option value="iron_steel" data-text="catIronSteel">Besi &amp; Baja Bab 73 (CN: BM 15%, PPh 5%)</option>
+              <option value="watches" data-text="catWatches">Jam Tangan HS 9101–9102 (CN: BM 15%, PPh 5%)</option>
+              <option value="bags" data-text="catBags">Tas &amp; Koper HS 4202 (CN: BM 25%, PPh 5%)</option>
+              <option value="textiles" data-text="catTextiles">Tekstil &amp; Garmen Bab 61–63 (CN: BM 25%, PPh 5%)</option>
+              <option value="footwear" data-text="catFootwear">Alas Kaki / Sepatu Bab 64 (CN: BM 25%, PPh 5%)</option>
+              <option value="bicycles" data-text="catBicycles">Sepeda HS 8712 &amp; E-Bike Non-CKD 8711.60 (CN: BM 25%, PPh 5%)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="fobLabel">Harga Barang FOB (USD)</span>
+            <input id="fobUsdIn" type="text" inputmode="decimal" autocomplete="off" value="100.00">
+          </label>
+          <label class="field">
+            <span data-text="freightLabel">Ongkos Kirim / Freight (USD)</span>
+            <input id="freightUsdIn" type="text" inputmode="decimal" autocomplete="off" value="20.00">
+          </label>
+          <label class="field">
+            <span data-text="insuranceModeLabel">Metode Asuransi Pabean</span>
+            <select id="insuranceModeIn">
+              <option value="actual_documented" data-text="insModeActual">Aktual / Termasuk di Invoice (USD)</option>
+              <option value="deemed_0_5pct_cfr" data-text="insModeDeemed">Taksiran 0,5% × CFR (PMK 144/2022 Ps. 9)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="insuranceLabel">Asuransi Terdokumentasi (USD)</span>
+            <input id="insuranceUsdIn" type="text" inputmode="decimal" autocomplete="off" value="5.00">
+          </label>
+          <label class="field span-2">
+            <span data-text="kursLabel">Kurs Pajak Kemenkeu (IDR / 1 USD)</span>
+            <input id="kursPajakIdrIn" type="text" inputmode="numeric" autocomplete="off" value="16000">
+          </label>
+        </div>
+
+        <details id="advancedDetails" class="sub-section">
+          <summary data-text="advancedTitle">Opsi PIB/PIBK, PPN 12% PPnBM &amp; NPWP</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="declarationModeLabel">Skema Pemberitahuan Pabean</span>
+              <select id="declarationModeIn">
+                <option value="auto" data-text="declAuto">Otomatis sesuai FOB (≤$3 / CN / PIB)</option>
+                <option value="pib" data-text="declPib">Paksa Impor Formal (PIB / PIBK)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="mfnBmLabel">Tarif BM MFN / FTA untuk PIB/PIBK (%)</span>
+              <input id="mfnBmRatePctIn" type="text" inputmode="decimal" autocomplete="off" value="10.00">
+            </label>
+            <label class="field span-2">
+              <span data-text="pibPphLabel">Kategori PPh Pasal 22 PIB/PIBK (PMK 51/2025)</span>
+              <select id="pibPphCategoryIn">
+                <option value="non_api_7_5" data-text="pphNonApi">Umum Non-API / PIBK Perorangan (7,5%)</option>
+                <option value="api_general_2_5" data-text="pphApiGen">Umum dengan API (2,5%)</option>
+                <option value="specified_7_5" data-text="pphSpec75">Barang Tertentu Lainnya (7,5%)</option>
+                <option value="schedule_a_10" data-text="pphSchedA10">Barang Tertentu Lampiran A (10%)</option>
+                <option value="api_agri_0_5" data-text="pphAgri05">Kedelai / Gandum / Tepung dengan API (0,5%)</option>
+                <option value="gold_bar_0_25" data-text="pphGold025">Emas Batangan (0,25%)</option>
+                <option value="exempt_0" data-text="pphExempt0">Dikecualikan / SKB PPh (0%)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="npwpLabel">Kepemilikan NPWP / NIK Tervalidasi (untuk PIB)</span>
+              <select id="hasNpwpIn">
+                <option value="1" data-text="npwpYes">Punya NPWP / NIK valid (tarif normal)</option>
+                <option value="0" data-text="npwpNo">Tanpa NPWP / NIK (tarif PPh PIB × 2 / +100%)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="ppnRegimeLabel">Rezim PPN (PMK 131/2024 &amp; PP 49/2022)</span>
+              <select id="ppnRegimeIn">
+                <option value="standard_11" data-text="ppnStdOpt">Non-Mewah — PPN 11% efektif (12% × 11/12)</option>
+                <option value="luxury_12_ppnbm" data-text="ppnLuxOpt">Barang Mewah PPnBM (PMK 15/2023) — PPN 12% penuh</option>
+                <option value="exempt_pp49_2022" data-text="ppnExemptOpt">Dibebaskan PPN 0% (PP 49/2022: emas ≥99,99%, kedelai, buku)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+      <span id="toastText"></span>
+      <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="toastUndo">Urungkan</button>
+    </div>
+
+    <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpDialogTitle">
+      <div class="dialog-head">
+        <strong id="helpDialogTitle" data-text="helpTitle">Bantuan, Dasar Hukum &amp; Penyimpanan</strong>
+        <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Tutup" data-aria-label="closeBtn">✕</button>
+      </div>
+      <div class="dialog-body">
+        <label class="field">
+          <span data-text="languageLabel">Bahasa / Language</span>
+          <select id="language">
+            <option value="id">Bahasa Indonesia</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+
+        <div class="dialog-actions">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Simpan di perangkat ini</button>
+          <button id="clearLocalBtn" type="button" class="btn-secondary" data-text="clearLocalBtn">Hapus data tersimpan</button>
+        </div>
+        <p class="dialog-note" data-text="localPrivacyNote">Privasi utama: seluruh perhitungan berjalan 100% di peramban. Penyimpanan lokal bersifat opsional (opt-in).</p>
+
+        <!-- web:install -->
+        <div class="dialog-section">
+          <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Periksa pembaruan</button><p data-text="browserUpdates">Versi peramban diperbarui otomatis saat daring.</p>
+          <p id="updateStatus" class="dialog-note" role="status"></p>
+        </div>
+
+        <div class="dialog-section">
+          <a id="offline" class="btn-secondary" href="./offline.html" download="id-import-parcel-offline.html" data-text="offlineBtn">Unduh versi offline (.html)</a><p data-text="downloadHelp">Satu berkas HTML mandiri (CSP SHA-256) yang bekerja tanpa internet.</p>
+        </div>
+
+        <div id="versions" class="dialog-section" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+        <!-- /web:install -->
+
+        <div class="dialog-section">
+          <strong data-text="sourcesTitle">Dasar Hukum Resmi &amp; Batasan</strong>
+          <p class="dialog-note" data-text="sourcesBody">PMK 96/2023 jo. PMK 111/2023 jo. PMK 4/2025 (efektif 5 Mar 2025); PMK 131/2024 (PPN 12% × 11/12 = 11% efektif non-mewah); PMK 51/2025 (PPh 22 PIB); PER-2/BC/2023 Lampiran II (BM murni dalam Nilai Impor); PMK 144/2022 Ps. 9 (asuransi taksiran 0,5% CFR). Tidak mencakup PPnBM, Cukai, BMT pada PIB, Lartas/IMEI, maupun biaya kurir.</p>
+          <p class="license-row">
+            <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+            <span>·</span>
+            <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=id-import-parcel" target="_blank" rel="noopener">Feedback</a>
+            <span>·</span>
+            <a href="./LICENSE" dir="ltr">MIT License</a>
+          </p>
+        </div>
+      </div>
+    </dialog>
+</body>
+</html>
