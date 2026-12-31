@@ -10,7 +10,7 @@
   <meta property="og:title" content="Bea Masuk &amp; Pajak Barang Kiriman Indonesia (2026)">
   <meta property="og:description" content="Exact BigInt calculator for Indonesia 2026 cross-border parcel Bea Masuk, PPN (11% eff. / 12% PPnBM), and PPh Pasal 22 Impor under PMK 4/2025 &amp; PMK 51/2025.">
   <title>Bea Masuk &amp; Pajak Barang Kiriman (ID 2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zv7o4uSt0U3UjtNRzqmVaDmtWRn6hD3JarCvZ+3gwA0=' 'sha256-xrNltsYn1BUqvxSnE0hAhX46z8GgE7sSwPz9WmqhNS8=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-KkdlVIb6d0DSlS9gKUGoSMNyADnlvd+KvTgpcGL1e/0=' 'sha256-Xp3uI+fayyKIciQ9Qs1pzJvEYE1sN2/uBqaWZ417F48=' 'sha256-F/jE9knAs+SofaH+yeVckcECldFap67Vot2idLZ04WU='; style-src 'sha256-vxbENPwaH2c1yK7/8bs2l7hh0HMzhzpPAvL91ex1Z7I='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cblNveG1JfRB/pNSrCGRczbZNptLVuKuP1MVrzPQpRY=' 'sha256-ASKKvP3quw9Fm5oA/pOcL6uzcS+ywVQQdn9HkHs//IQ=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-KkdlVIb6d0DSlS9gKUGoSMNyADnlvd+KvTgpcGL1e/0=' 'sha256-Xp3uI+fayyKIciQ9Qs1pzJvEYE1sN2/uBqaWZ417F48=' 'sha256-BsUxSSEARDwne21jnyBpx25cdEawK5VJ6mmpgFtM508='; style-src 'sha256-vxbENPwaH2c1yK7/8bs2l7hh0HMzhzpPAvL91ex1Z7I='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -894,6 +894,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         <div class="dialog-section">
           <strong data-text="sourcesTitle">Dasar Hukum Resmi &amp; Batasan</strong>
           <p class="dialog-note" data-text="sourcesBody">PMK 96/2023 jo. PMK 111/2023 jo. PMK 4/2025 (efektif 5 Mar 2025); PMK 131/2024 (PPN 12% × 11/12 = 11% efektif non-mewah); PMK 51/2025 (PPh 22 PIB); PER-2/BC/2023 Lampiran II (BM murni dalam Nilai Impor); PMK 144/2022 Ps. 9 (asuransi taksiran 0,5% CFR). Tidak mencakup PPnBM, Cukai, BMT pada PIB, Lartas/IMEI, maupun biaya kurir.</p>
+          <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
           <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
           <p class="license-row">
             <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -926,7 +927,7 @@ SOFTWARE.</pre></details>
       </div>
     </dialog>
 <script>
-const RELEASE = 'v003';</script>
+const RELEASE = 'v004';</script>
 <script>
 'use strict';
 
@@ -1059,7 +1060,8 @@ const messages = {
     toastSavedOff: 'Penyimpanan lokal dimatikan.',
     toastCleared: 'Data tersimpan dihapus.',
     toastStorageError: 'Penyimpanan lokal tidak tersedia atau penuh.',
-    author: "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan."
+    author: "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    shareApp: "Bagikan aplikasi ini"
   },
   en: {
     appTitle: 'Indonesia Import Parcel Duty & Tax',
@@ -1189,7 +1191,8 @@ const messages = {
     toastSavedOff: 'Local saving disabled.',
     toastCleared: 'Saved data cleared.',
     toastStorageError: 'Local storage unavailable or full.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
@@ -10154,6 +10157,20 @@ if (typeof document !== 'undefined') {
 
   boot();
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>

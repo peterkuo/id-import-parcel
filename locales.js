@@ -129,7 +129,8 @@ const messages = {
     toastSavedOff: 'Penyimpanan lokal dimatikan.',
     toastCleared: 'Data tersimpan dihapus.',
     toastStorageError: 'Penyimpanan lokal tidak tersedia atau penuh.',
-    author: "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan."
+    author: "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    shareApp: "Bagikan aplikasi ini"
   },
   en: {
     appTitle: 'Indonesia Import Parcel Duty & Tax',
@@ -259,7 +260,8 @@ const messages = {
     toastSavedOff: 'Local saving disabled.',
     toastCleared: 'Saved data cleared.',
     toastStorageError: 'Local storage unavailable or full.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
